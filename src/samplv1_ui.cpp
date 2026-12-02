@@ -302,6 +302,23 @@ void samplv1_ui::resetTuning (void)
 }
 
 
+void samplv1_ui::setCompressEQPreset ( int index )
+{
+	m_pSampl->setCompressEQPreset(index);
+}
+
+int samplv1_ui::compressEQPreset (void) const
+{
+	return m_pSampl->compressEQPreset();
+}
+
+
+void samplv1_ui::resetCompressEQPreset (void)
+{
+	m_pSampl->resetCompressEQPreset();
+}
+
+
 // MIDI note/octave name helper (static).
 QString samplv1_ui::noteName ( int note )
 {

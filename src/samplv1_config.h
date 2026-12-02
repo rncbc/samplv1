@@ -28,12 +28,43 @@
 
 #include <QSettings>
 #include <QStringList>
+#include <QList>
 
 // forward decls.
 class samplv1_programs;
 class samplv1_controls;
 
 class QDir;
+
+
+//-------------------------------------------------------------------------
+// samplv1_eq_band - parametric EQ band settings.
+// Band types are fixed by position: low=LoShelf, mid=Peak, high=HiShelf.
+//
+
+struct samplv1_eq_band
+{
+	float freq;  // Hz          — band center/shelf frequency
+	float q;     // Q factor    — bandwidth / resonance
+	float gain;  // dB  -70..+6 — band gain (0 = unity/flat)
+};
+
+
+//-------------------------------------------------------------------------
+// samplv1_eq_preset - Named EQ preset slot (index 2+).
+//
+
+struct samplv1_eq_preset
+{
+	QString name;         // user-visible label for the preset slot
+
+	float attack;         // compressor atack time (millseconds)
+	float release;        // compressor release time (ms)
+
+	samplv1_eq_band low;  // Peak (low-band EQ)
+	samplv1_eq_band mid;  // LoShelf (mid-band EQ)
+	samplv1_eq_band high; // HiShelf (high-band EQ)
+};
 
 
 //-------------------------------------------------------------------------
@@ -120,6 +151,15 @@ public:
 	void loadControls(samplv1_controls *pControls);
 	void saveControls(samplv1_controls *pControls);
 
+	// DYN1_COMPRESS value used by default for new voices
+	// (index 0=Off, 1=Legacy, 2+=custom slot)
+	int iDefaultEQPreset;
+
+	QList<samplv1_eq_preset> eq_presets;
+
+	void loadEQPresets();
+	void saveEQPresets();
+
 protected:
 
 	// Absolute/relative path functors.
@@ -162,4 +202,3 @@ private:
 #endif	// __samplv1_config_h
 
 // end of samplv1_config.h
-

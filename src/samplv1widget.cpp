@@ -878,6 +878,15 @@ void samplv1widget::updateParamEx (
 			m_ui.Dca1SustainKnob->value(),
 			m_ui.Dca1ReleaseKnob->value());
 		break;
+	case samplv1::DYN1_COMPRESS:
+		if (fValue > 0.5f) {
+			samplv1_config *pConfig = samplv1_config::getInstance();
+			if (pConfig) {
+				const int iCompressEQPreset = pConfig->iDefaultEQPreset + 1;
+				updateParam(samplv1::DYN1_COMPRESS, float(iCompressEQPreset));
+			}
+		}
+		break;
 	default:
 		break;
 	}

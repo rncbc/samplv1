@@ -237,6 +237,11 @@ public:
 
 	virtual void updateTuning() = 0;
 
+	void setCompressEQPreset(int index);
+	int compressEQPreset() const;
+
+	void resetCompressEQPreset();
+
 private:
 
 	samplv1_impl *m_pImpl;
