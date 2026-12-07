@@ -108,6 +108,7 @@ samplv1widget_lv2::samplv1widget_lv2 ( samplv1_lv2 *pSampl,
 	}
 
 	// Initialize (user) interface stuff...
+	m_pSampl = pSampl;
 	m_pSamplUi = new samplv1_lv2ui(pSampl, controller, write_function);
 
 #ifdef CONFIG_LV2_UI_EXTERNAL
@@ -119,6 +120,7 @@ samplv1widget_lv2::samplv1widget_lv2 ( samplv1_lv2 *pSampl,
 
 	// Initialise preset stuff...
 	clearPreset();
+	updatePresetPlaceholder();
 
 	// Initial update, always...
 	updateSample(m_pSamplUi->sample());
@@ -215,6 +217,68 @@ void samplv1widget_lv2::updateParam (
 	}
 
 	m_pSamplUi->write_function(index, fValue);
+}
+
+void samplv1widget_lv2::newPreset (void)
+{
+	samplv1widget::newPreset();
+
+	if (m_pSampl) {
+		m_pSampl->setPresetName(QString());
+		m_pSampl->setPresetDirty(false);
+		setPresetPlaceholder(QString());
+	}
+}
+
+bool samplv1widget_lv2::loadPreset (
+	const QString& sPreset, const QString& sPresetFile )
+{
+	const bool bLoad = samplv1widget::loadPreset(sPreset, sPresetFile);
+
+	if (bLoad && m_pSampl) {
+		m_pSampl->setPresetName(sPreset);
+		m_pSampl->setPresetDirty(false);
+		updatePresetPlaceholder();
+	}
+
+	return bLoad;
+}
+
+bool samplv1widget_lv2::savePreset (
+	const QString& sPreset, const QString& sPresetFile )
+{
+	const bool bSave = samplv1widget::savePreset(sPreset, sPresetFile);
+
+	if (bSave && m_pSampl) {
+		m_pSampl->setPresetName(sPreset);
+		m_pSampl->setPresetDirty(false);
+		setPresetPlaceholder(sPreset);
+	}
+
+	return bSave;
+}
+
+void samplv1widget_lv2::updateDirtyPreset ( bool bDirtyPreset )
+{
+	samplv1widget::updateDirtyPreset(bDirtyPreset);
+
+	if (m_pSampl) {
+		if (bDirtyPreset && !m_pSampl->presetName().isEmpty())
+			m_pSampl->setPresetDirty(true);
+		updatePresetPlaceholder();
+	}
+}
+
+void samplv1widget_lv2::updatePresetPlaceholder (void)
+{
+	if (m_pSampl == nullptr)
+		return;
+
+	QString sPlaceholder = m_pSampl->presetName();
+	if (!sPlaceholder.isEmpty() && m_pSampl->isPresetDirty())
+		sPlaceholder += '*';
+
+	setPresetPlaceholder(sPlaceholder);
 }
 
 
