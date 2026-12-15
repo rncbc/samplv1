@@ -6,14 +6,14 @@ ChangeLog
 
 GIT HEAD
 
+1.5.3  2026-12-16  An Early-Winter'26 Release.
+
 - Preset placeholder: state based on preset name (by G3N-es)
-  (while on synthv1 GH PR#29) (EXPERIMENTAL)
 - Add a brand new "Compress/EQ" preset/slot management tab to
-  Help/Configure... dialog. (EXPERIMENTAL)
+  Help/Configure... dialog.
 - Avoid asking twice to replace already existing preset files.
 - Fixed again keymap-file setter on micro-tuning loader.
 - LV2 Plug-in: let Qt dispatch host events in modal dialogs.
-  (GH PR #51)
 
 
 1.5.2  2026-11-13  A Mid-Fall'26 Release.

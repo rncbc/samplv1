@@ -17,8 +17,8 @@
 
 Summary:	An old-school polyphonic sampler
 Name:		samplv1
-Version:	1.5.2
-Release:	17.1
+Version:	1.5.3
+Release:	18.1
 License:	GPL-2.0-or-later
 Group:		Productivity/Multimedia/Sound/Midi
 Source: 	%{name}-%{version}.tar.gz
@@ -168,6 +168,8 @@ cmake --install build
 
 
 %changelog
+* Wed Dec 16 2026 Rui Nuno Capela <rncbc@rncbc.org> 1.5.3
+- An Early-Winter'26 Release.
 * Fri Nov 13 2026 Rui Nuno Capela <rncbc@rncbc.org> 1.5.2
 - An Mid-Fall'26 Release.
 * Thu Oct 29 2026 Rui Nuno Capela <rncbc@rncbc.org> 1.5.1
